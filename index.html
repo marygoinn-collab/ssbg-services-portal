@@ -1,0 +1,284 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SSBG Services Portal</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f6fa;color:#233449}
+header{background:#102e4b;color:white;padding:25px 6%}
+header h1{margin:10px 0}
+header p{color:#d8e6f2}
+nav{background:white;padding:12px 5%;display:flex;gap:8px;overflow-x:auto;box-shadow:0 2px 5px #ddd}
+button{cursor:pointer}
+nav button,.btn{border:0;border-radius:7px;padding:11px 15px;background:#174b72;color:white}
+nav button{white-space:nowrap}
+main{max-width:1050px;margin:25px auto;padding:0 18px}
+.page{display:none}
+.page.active{display:block}
+h2{color:#153c5d}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:20px}
+.card{background:white;border:1px solid #dce3eb;border-radius:12px;padding:18px}
+.card button{background:transparent;color:#174b72;border:0;text-align:left;width:100%;font-weight:bold;font-size:15px}
+.card .emoji{font-size:28px}
+input,select,textarea{width:100%;padding:11px;border:1px solid #ccd5df;border-radius:7px;margin:6px 0 14px;font-size:14px}
+label{font-weight:bold;font-size:14px}
+.panel{background:white;padding:20px;border-radius:12px;border:1px solid #dce3eb;margin:15px 0}
+details{background:white;border:1px solid #dce3eb;border-radius:9px;padding:14px;margin:10px 0}
+summary{cursor:pointer;font-weight:bold}
+small,.muted{color:#65758a}
+.check{display:flex;gap:9px;margin:12px 0;font-size:14px}
+.check input{width:auto;margin:0}
+footer{border-top:1px solid #ddd;margin-top:40px;padding:25px;text-align:center;color:#65758a;font-size:13px}
+@media(max-width:550px){header{padding:22px 18px}nav{padding:10px}main{padding:0 12px}}
+</style>
+</head>
+<body>
+
+<header>
+<div>🏛️ SOCIAL SERVICES RESOURCES</div>
+<h1>SSBG Services Portal</h1>
+<p>Welcome to the Social Services Assistance Portal.</p>
+<p>Access application services, documentation and administrative resources.</p>
+</header>
+
+<nav>
+<button onclick="show('home')">Home</button>
+<button onclick="show('apply')">Applicant Intake</button>
+<button onclick="show('staff')">Staff Dashboard</button>
+<button onclick="show('documents')">Documents</button>
+<button onclick="show('claims')">Claims</button>
+<button onclick="show('messages')">Messages</button>
+</nav>
+
+<main>
+
+<section id="home" class="page active">
+<h2>Welcome</h2>
+<p>How can we assist you today?</p>
+<div class="grid">
+<div class="card"><div class="emoji">📝</div><button onclick="show('apply')">Applicant Intake</button><small>Begin an assistance inquiry</small></div>
+<div class="card"><div class="emoji">📂</div><button onclick="show('documents')">Documents</button><small>View available forms</small></div>
+<div class="card"><div class="emoji">📋</div><button onclick="show('claims')">Claim Review</button><small>Administrative review tools</small></div>
+<div class="card"><div class="emoji">✉️</div><button onclick="show('messages')">Messages</button><small>Application correspondence</small></div>
+</div>
+<h2>Available Assistance</h2>
+<div class="panel grid">
+<div>🏠 Housing support</div><div>🥫 Food assistance</div>
+<div>💡 Utility support</div><div>👨‍👩‍👧 Family services</div>
+<div>♿ Disability support</div><div>👵 Elderly services</div>
+<div>🚗 Transportation</div><div>💼 Employment support</div>
+<div>🧑‍⚕️ Counseling</div><div>🧸 Childcare</div>
+</div>
+</section>
+
+<section id="apply" class="page">
+<h2>Applicant Intake</h2>
+<p>Complete the initial assistance inquiry.</p>
+<div class="panel">
+<form id="application">
+<label>Full name</label><input name="name" required>
+<label>State of residence</label>
+<select name="state" required>
+<option value="">Select state</option>
+<option>Alabama</option><option>Alaska</option><option>Arizona</option>
+<option>California</option><option>Florida</option><option>Georgia</option>
+<option>Illinois</option><option>New Jersey</option><option>New York</option>
+<option>Ohio</option><option>Pennsylvania</option><option>Texas</option>
+<option>Virginia</option><option>Washington</option><option>Other</option>
+</select>
+<label>County or ZIP code</label><input name="location">
+<label>Email address</label><input name="email" type="email">
+<label>Assistance requested</label>
+<select name="service" required>
+<option value="">Select assistance</option>
+<option>Housing</option><option>Food</option><option>Utilities</option>
+<option>Family services</option><option>Childcare</option>
+<option>Disability support</option><option>Elderly support</option>
+<option>Transportation</option><option>Employment</option>
+<option>Counseling</option><option>Other</option>
+</select>
+<label>Brief description</label><textarea name="description" rows="4"></textarea>
+<button class="btn">Prepare intake summary</button>
+</form>
+<div id="result" class="panel" hidden></div>
+</div>
+</section>
+
+<section id="staff" class="page">
+<h2>Staff Dashboard</h2>
+<p>Administrative workspace</p>
+<div class="grid">
+<div class="card"><h3>6</h3><p>Document templates</p></div>
+<div class="card"><h3>Compliance</h3><p>Audit resources</p></div>
+<div class="card"><h3>Claims</h3><p>Review checklist</p></div>
+<div class="card"><h3>Communications</h3><p>Applicant correspondence</p></div>
+</div>
+</section>
+
+<section id="documents" class="page">
+<h2>Administrative Document Library</h2>
+<div id="doclist"></div>
+</section>
+
+<section id="claims" class="page">
+<h2>Claim Review Checklist</h2>
+<div class="panel">
+<label>Claim reference</label><input id="claimref">
+<label>State or territory</label><input id="claimstate">
+<label>Provider name</label><input id="provider">
+<label>Reporting period</label><input id="period">
+<div id="checks"></div>
+<p id="progress">0 of 12 reviewed</p>
+<label>Review outcome</label>
+<select id="outcome">
+<option>Not yet reviewed</option>
+<option>Complete – ready for authorized processing</option>
+<option>Additional information required</option>
+<option>Referred for compliance review</option>
+<option>Returned for correction</option>
+</select>
+<label>Reviewer notes</label><textarea id="notes"></textarea>
+<button class="btn" onclick="printClaim()">Print review worksheet</button>
+</div>
+</section>
+
+<section id="messages" class="page">
+<h2>Applicant Communication Templates</h2>
+<div id="messageslist"></div>
+</section>
+
+</main>
+<footer>SSBG Services Portal · Applicant Services · Staff Resources</footer>
+
+<script>
+function show(id){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+window.scrollTo(0,0);
+}
+
+const documents=[
+["Individual Applicant Intake Form","Applicant information, assistance requested, household information, declaration and internal review notes."],
+["SSBG Claim Review Checklist","Claim identification, financial review, compliance checks and review outcome."],
+["Applicant Eligibility Assessment","State program identification, preliminary eligibility, documentation and assessment notes."],
+["Provider Reimbursement Record","Provider details, services delivered, expenditure records, reconciliation and certification."],
+["Compliance and Audit Checklist","Program compliance, financial records, service documentation and audit findings."],
+["Applicant Communication Templates","Acknowledgment, documentation request, review updates and outcome messages."]
+];
+
+const doclist=document.getElementById('doclist');
+documents.forEach((d,i)=>{
+let el=document.createElement('details');
+let s=document.createElement('summary');
+s.textContent=(i+1)+'. '+d[0];
+let p=document.createElement('p');
+p.textContent=d[1];
+let b=document.createElement('button');
+b.className='btn';
+b.textContent='Print document';
+b.onclick=()=>printText(d[0],d[1]);
+el.append(s,p,b);doclist.append(el);
+});
+
+const items=[
+'Authorized claim channel verified',
+'Reporting period identified',
+'Provider authorization checked',
+'Applicable state plan reviewed',
+'Supporting records received',
+'Expenditures supported',
+'Eligible service costs checked',
+'Calculations and cost allocation checked',
+'Duplicate expenditures reviewed',
+'Service delivery documented',
+'Exceptions recorded',
+'Required approvals confirmed'
+];
+
+const checks=document.getElementById('checks');
+items.forEach(t=>{
+let l=document.createElement('label');
+l.className='check';
+let c=document.createElement('input');
+c.type='checkbox';
+c.onchange=updateProgress;
+l.append(c,document.createTextNode(t));
+checks.append(l);
+});
+
+function updateProgress(){
+let n=checks.querySelectorAll('input:checked').length;
+document.getElementById('progress').textContent=n+' of 12 reviewed';
+}
+
+document.getElementById('application').onsubmit=function(e){
+e.preventDefault();
+let data=new FormData(this);
+let result=document.getElementById('result');
+result.hidden=false;
+result.replaceChildren();
+let h=document.createElement('h3');
+h.textContent='Intake Summary';
+result.append(h);
+data.forEach((v,k)=>{
+let p=document.createElement('p');
+p.textContent=k+': '+v;
+result.append(p);
+});
+let b=document.createElement('button');
+b.className='btn';
+b.textContent='Print summary';
+b.onclick=()=>window.print();
+result.append(b);
+};
+
+const messages=[
+['Application acknowledgment','Thank you for contacting us regarding social services assistance. Your inquiry will be reviewed against applicable program requirements. Submission does not guarantee eligibility or approval.'],
+['Additional documentation request','Additional information may be required to complete the assessment. Please use the authorized application channel to provide requested documentation.'],
+['Application under review','Your application is undergoing review. No final eligibility or funding decision has been made at this stage.'],
+['Application outcome','Please contact the responsible administering agency for information about your application outcome and any available review or appeal process.']
+];
+
+const ml=document.getElementById('messageslist');
+messages.forEach(m=>{
+let d=document.createElement('details');
+let s=document.createElement('summary');
+s.textContent=m[0];
+let p=document.createElement('p');
+p.textContent=m[1];
+let b=document.createElement('button');
+b.className='btn';
+b.textContent='Copy message';
+b.onclick=async()=>{
+try{await navigator.clipboard.writeText(m[1]);b.textContent='Copied';}
+catch(e){b.textContent='Copy unavailable';}
+};
+d.append(s,p,b);ml.append(d);
+});
+
+function printText(title,body){
+let w=window.open('','_blank');
+if(!w){alert('Allow pop-ups to print');return;}
+w.document.write('<h1>'+title+'</h1><p>'+body+'</p>');
+w.document.close();w.print();
+}
+
+function printClaim(){
+let data=['claimref','claimstate','provider','period','outcome','notes'];
+let html='<h1>SSBG Claim Review Worksheet</h1>';
+data.forEach(id=>{
+html+='<p><b>'+id+':</b> '+document.getElementById(id).value+'</p>';
+});
+checks.querySelectorAll('label').forEach(l=>{
+html+='<p>'+(l.querySelector('input').checked?'[x] ':'[ ] ')+l.textContent+'</p>';
+});
+let w=window.open('','_blank');
+if(!w){alert('Allow pop-ups to print');return;}
+w.document.write(html);w.document.close();w.print();
+}
+</script>
+</body>
+</html>
