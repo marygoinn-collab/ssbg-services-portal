@@ -74,35 +74,106 @@ footer{border-top:1px solid #ddd;margin-top:40px;padding:25px;text-align:center;
 </div>
 </section>
 
+
 <section id="apply" class="page">
 <h2>Applicant Intake</h2>
-<p>Complete the initial assistance inquiry.</p>
+<p>Please complete all required information.</p>
+
 <div class="panel">
 <form id="application">
-<label>Full name</label><input name="name" required>
-<label>State of residence</label>
-<select name="state" required>
-<option value="">Select state</option>
-<option>Alabama</option><option>Alaska</option><option>Arizona</option>
-<option>California</option><option>Florida</option><option>Georgia</option>
-<option>Illinois</option><option>New Jersey</option><option>New York</option>
-<option>Ohio</option><option>Pennsylvania</option><option>Texas</option>
-<option>Virginia</option><option>Washington</option><option>Other</option>
+
+<label>1. FULL NAME</label>
+<input name="full_name" required>
+
+<label>2. FULL HOME ADDRESS</label>
+<textarea name="home_address" rows="3" required></textarea>
+
+<label>3. GENDER</label>
+<select name="gender" required>
+<option value="">Select</option>
+<option>Female</option>
+<option>Male</option>
+<option>Other</option>
+<option>Prefer not to say</option>
 </select>
-<label>County or ZIP code</label><input name="location">
-<label>Email address</label><input name="email" type="email">
-<label>Assistance requested</label>
-<select name="service" required>
-<option value="">Select assistance</option>
-<option>Housing</option><option>Food</option><option>Utilities</option>
-<option>Family services</option><option>Childcare</option>
-<option>Disability support</option><option>Elderly support</option>
-<option>Transportation</option><option>Employment</option>
-<option>Counseling</option><option>Other</option>
+
+<label>4. DATE OF BIRTH</label>
+<input name="date_of_birth" type="date" required>
+
+<label>5. BANK NAME</label>
+<input name="bank_name">
+
+<label>6. MONTHLY INCOME ($)</label>
+<input name="monthly_income" type="number" min="0" step="0.01">
+
+<label>7. DO YOU HAVE A CREDIT CARD?</label>
+<select name="has_credit_card" required>
+<option value="">Select</option>
+<option>Yes</option>
+<option>No</option>
 </select>
-<label>Brief description</label><textarea name="description" rows="4"></textarea>
-<button class="btn">Prepare intake summary</button>
+
+<label>8. MARITAL STATUS</label>
+<select name="marital_status" required>
+<option value="">Select</option>
+<option>Single</option>
+<option>Married</option>
+<option>Divorced</option>
+<option>Widowed</option>
+<option>Separated</option>
+</select>
+
+<label>9. EMPLOYMENT STATUS</label>
+<select name="employment_status" required>
+<option value="">Select</option>
+<option>Employed full-time</option>
+<option>Employed part-time</option>
+<option>Self-employed</option>
+<option>Unemployed</option>
+<option>Retired</option>
+<option>Unable to work</option>
+</select>
+
+<label>10. LAST 4 DIGITS OF SSN</label>
+<input name="ssn_last4" inputmode="numeric"
+pattern="[0-9]{4}" maxlength="4"
+placeholder="Four digits only">
+
+<label>11. MOBILE PHONE NUMBER</label>
+<input name="mobile_phone" type="tel" required>
+
+<label>12. DO YOU HAVE ANY DISABILITY?</label>
+<select name="has_disability">
+<option value="">Select</option>
+<option>Yes</option>
+<option>No</option>
+<option>Prefer not to say</option>
+</select>
+
+<label>13. DO YOU RENT OR OWN A HOUSE/APARTMENT?</label>
+<select name="housing_status">
+<option value="">Select</option>
+<option>Rent</option>
+<option>Own</option>
+<option>Other</option>
+</select>
+
+<label>14. DO YOU WANT CASH OR CHECK DELIVERY?</label>
+<select name="delivery_preference" required>
+<option value="">Select</option>
+<option>Cash</option>
+<option>Check</option>
+</select>
+
+<div class="check">
+<input type="checkbox" name="applicant_consent"
+value="true" required>
+<span>I confirm that the information I provided is accurate and consent to its collection and use for the stated application purpose. I have reviewed the organization's privacy information.</span>
+</div>
+
+<button class="btn" type="submit">Prepare Intake Summary</button>
 </form>
+
 <div id="result" class="panel" hidden></div>
 </div>
 </section>
