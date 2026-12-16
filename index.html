@@ -34,6 +34,7 @@ small,.muted{color:#65758a}
 footer{border-top:1px solid #ddd;margin-top:40px;padding:25px;text-align:center;color:#65758a;font-size:13px}
 @media(max-width:550px){header{padding:22px 18px}nav{padding:10px}main{padding:0 12px}}
 </style>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 </head>
 <body>
 
@@ -170,8 +171,8 @@ placeholder="Four digits only">
 value="true" required>
 <span>I confirm that the information I provided is accurate and consent to its collection and use for the stated application purpose. I have reviewed the organization's privacy information.</span>
 </div>
-
-<button class="btn" type="submit">Prepare Intake Summary</button>
+<div class="cf-turnstile" data-sitekey="0x4AAAAAAGxs4PxWn7OXSUB_"></div>
+<button class="btn" type="submit">Submit Application</button>
 </form>
 
 <div id="result" class="panel" hidden></div>
@@ -285,26 +286,76 @@ let n=checks.querySelectorAll('input:checked').length;
 document.getElementById('progress').textContent=n+' of 12 reviewed';
 }
 
-document.getElementById('application').onsubmit=function(e){
-e.preventDefault();
-let data=new FormData(this);
-let result=document.getElementById('result');
-result.hidden=false;
-result.replaceChildren();
-let h=document.createElement('h3');
-h.textContent='Intake Summary';
-result.append(h);
-data.forEach((v,k)=>{
-let p=document.createElement('p');
-p.textContent=k+': '+v;
-result.append(p);
-});
-let b=document.createElement('button');
-b.className='btn';
-b.textContent='Print summary';
-b.onclick=()=>window.print();
-result.append(b);
+
+document.getElementById('application').onsubmit = async function(e) {
+  e.preventDefault();
+
+  const form = this;
+  const result = document.getElementById('result');
+  const data = new FormData(form);
+
+  const publishableKey = 'sb_publishable_YxT0WoOT7g4Ed4xpmGJ6Qg_QNLMCg-L';
+
+  const payload = {
+    full_name: data.get('full_name'),
+    home_address: data.get('home_address'),
+    gender: data.get('gender'),
+    date_of_birth: data.get('date_of_birth') || null,
+    bank_name: data.get('bank_name'),
+    monthly_income: data.get('monthly_income')
+      ? Number(data.get('monthly_income')) : null,
+    has_credit_card: data.get('has_credit_card'),
+    marital_status: data.get('marital_status'),
+    employment_status: data.get('employment_status'),
+    ssn_last4: data.get('ssn_last4'),
+    mobile_phone: data.get('mobile_phone'),
+    has_disability: data.get('has_disability'),
+    housing_status: data.get('housing_status'),
+    delivery_preference: data.get('delivery_preference'),
+    applicant_consent: data.has('applicant_consent'),
+    turnstileToken: data.get('cf-turnstile-response')
+  };
+
+  result.hidden = false;
+  result.textContent = 'Submitting your application...';
+
+  try {
+    const response = await fetch(
+      'https://qghwxngytgdofaazeshp.supabase.co/functions/v1/submit-application',
+      {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'apikey': publishableKey
+        },
+        body: JSON.stringify(payload)
+      }
+    );
+
+    const answer = await response.json();
+
+    if (!response.ok) {
+      throw new Error(answer.error || 'Application could not be submitted.');
+    }
+
+    result.textContent =
+      'Application submitted successfully! Reference: ' +
+      answer.application_reference;
+
+    form.reset();
+
+    if (window.turnstile) {
+      turnstile.reset();
+    }
+
+  } catch (error) {
+    result.textContent = error.message;
+    if (window.turnstile) {
+      turnstile.reset();
+    }
+  }
 };
+
 
 const messages=[
 ['Application acknowledgment','Thank you for contacting us regarding social services assistance. Your inquiry will be reviewed against applicable program requirements. Submission does not guarantee eligibility or approval.'],
