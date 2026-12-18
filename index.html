@@ -2140,6 +2140,7 @@ document.getElementById('application').onsubmit = async function(e) {
 
   const payload = {
     full_name: data.get('full_name'),
+        email: data.get('email'),
     home_address: data.get('home_address'),
     gender: data.get('gender'),
     date_of_birth: data.get('date_of_birth') || null,
