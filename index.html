@@ -2113,6 +2113,7 @@ const items=[
 ];
 
 const checks=document.getElementById('checks');
+if (checks) {
 items.forEach(t=>{
 let l=document.createElement('label');
 l.className='check';
@@ -2122,6 +2123,7 @@ c.onchange=updateProgress;
 l.append(c,document.createTextNode(t));
 checks.append(l);
 });
+}
 
 function updateProgress(){
 let n=checks.querySelectorAll('input:checked').length;
@@ -2208,6 +2210,7 @@ const messages=[
 ];
 
 const ml=document.getElementById('messageslist');
+  if (ml) {
 messages.forEach(m=>{
 let d=document.createElement('details');
 let s=document.createElement('summary');
@@ -2223,6 +2226,7 @@ catch(e){b.textContent='Copy unavailable';}
 };
 d.append(s,p,b);ml.append(d);
 });
+}
 
 function printText(title,body){
 let w=window.open('','_blank');
@@ -2239,7 +2243,7 @@ html+='<p><b>'+id+':</b> '+document.getElementById(id).value+'</p>';
 });
 checks.querySelectorAll('label').forEach(l=>{
 html+='<p>'+(l.querySelector('input').checked?'[x] ':'[ ] ')+l.textContent+'</p>';
-});
+});}
 let w=window.open('','_blank');
 if(!w){alert('Allow pop-ups to print');return;}
 w.document.write(html);w.document.close();w.print();
