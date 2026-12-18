@@ -2084,6 +2084,7 @@ const documents=[
 ];
 
 const doclist=document.getElementById('doclist');
+if (doclist) {
 documents.forEach((d,i)=>{
 let el=document.createElement('details');
 let s=document.createElement('summary');
@@ -2096,6 +2097,7 @@ b.textContent='Print document';
 b.onclick=()=>printText(d[0],d[1]);
 el.append(s,p,b);doclist.append(el);
 });
+}
 
 const items=[
 'Authorized claim channel verified',
