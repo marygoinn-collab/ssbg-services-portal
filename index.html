@@ -2240,15 +2240,23 @@ w.document.close();w.print();
 function printClaim(){
 let data=['claimref','claimstate','provider','period','outcome','notes'];
 let html='<h1>SSBG Claim Review Worksheet</h1>';
+
 data.forEach(id=>{
-html+='<p><b>'+id+':</b> '+document.getElementById(id).value+'</p>';
+let field=document.getElementById(id);
+html+='<p><b>'+id+':</b> '+(field ? field.value : '')+'</p>';
 });
+
+if(checks){
 checks.querySelectorAll('label').forEach(l=>{
 html+='<p>'+(l.querySelector('input').checked?'[x] ':'[ ] ')+l.textContent+'</p>';
-});}
+});
+}
+
 let w=window.open('','_blank');
 if(!w){alert('Allow pop-ups to print');return;}
-w.document.write(html);w.document.close();w.print();
+w.document.write(html);
+w.document.close();
+w.print();
 }
 </script>
 </body>
